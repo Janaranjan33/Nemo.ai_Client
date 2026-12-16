@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api' });
+const configuredBaseUrl = import.meta.env.VITE_API_URL?.trim();
+const api = axios.create({ baseURL: (configuredBaseUrl || 'http://localhost:8000/api').replace(/\/$/, '') });
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('nemo_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
